@@ -6,7 +6,7 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:36 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/08 13:41:58 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/08 13:44:03 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other)
 
 Bureaucrat::~Bureaucrat()
 {
-	std::cout << "Bureaucrat got fired" << std::endl;
+	
 }
 
 std::string Bureaucrat::getName() const
