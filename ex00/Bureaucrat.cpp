@@ -6,9 +6,13 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:36 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/07 17:01:53 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/08 12:02:26 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 
+Bureaucrat::Bureaucrat() : name("random"), grade(150)
+{
+	
+}

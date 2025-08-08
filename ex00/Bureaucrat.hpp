@@ -6,7 +6,7 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:47 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/08 10:10:24 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/08 11:50:37 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,38 @@
 
 #include <iostream>
 #include <string>
+#include <exception>
 
 class Bureaucrat {
+private:
+	const std::string name;
+	int grade;
+
 public:
 	Bureaucrat();
-	Bureaucrat(const Bureaucrat& name);
-	Bureaucrat& operator=(const Bureaucrat name);
+	Bureaucrat(const std::string name, int grade);
+	Bureaucrat(const Bureaucrat &other);
+	Bureaucrat& operator=(const Bureaucrat &other);
 	~Bureaucrat();
 
 	std::string getName() const;
 	int getGrade();
+	void incrementGrade();
+	void decrementGrade();
+
+	class GradeTooHighException : public std::exception
+	{
+		public:
+			virtual const char *what() const throw();
+	};
+
+	class GradeTooLowException : public std::exception
+	{
+		public:
+			virtual const char *what() const throw();
+	};
 };
+
+std::ostream &operator<<(std::ostream & os, Bureaucrat const &other);
 
 #endif
