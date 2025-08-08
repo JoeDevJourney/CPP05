@@ -6,7 +6,7 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:47 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/08 11:50:37 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/08 13:15:32 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 class Bureaucrat {
 private:
 	const std::string name;
-	int grade;
+	int _grade;
 
 public:
 	Bureaucrat();
@@ -30,7 +30,7 @@ public:
 	~Bureaucrat();
 
 	std::string getName() const;
-	int getGrade();
+	int getGrade() const;
 	void incrementGrade();
 	void decrementGrade();
 
