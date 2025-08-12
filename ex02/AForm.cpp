@@ -6,39 +6,39 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 13:31:39 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/12 14:42:50 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/12 18:58:50 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "AForm.hpp"
 
-Form::Form() : name("Default"), isSigned(false), SignGrade(150), ExecGrade(150)
+AForm::AForm() : name("Default"), isSigned(false), SignGrade(150), ExecGrade(150)
 {
 	
 }
 
-Form::Form(const std::string name, const int SignGrade, const int ExecGrade) : name(name), isSigned(false), SignGrade(SignGrade), ExecGrade(ExecGrade)
+AForm::AForm(const std::string name, const int SignGrade, const int ExecGrade) : name(name), isSigned(false), SignGrade(SignGrade), ExecGrade(ExecGrade)
 {
 	
 }
 
-Form::Form(const Form &other) : name(other.name), isSigned(other.isSigned), SignGrade(other.SignGrade), ExecGrade(other.ExecGrade)
+AForm::AForm(const AForm &other) : name(other.name), isSigned(other.isSigned), SignGrade(other.SignGrade), ExecGrade(other.ExecGrade)
 {
 	
 }
 
-Form &Form::operator=(const Form &other)
+AForm &AForm::operator=(const AForm &other)
 {
 	isSigned = other.isSigned;
 	return (*this);
 }
 
-Form::~Form()
+AForm::~AForm()
 {
 	
 }
 
-void Form::beSigned(const Bureaucrat &bureaucrat)
+void AForm::beSigned(const Bureaucrat &bureaucrat)
 {
 	if (bureaucrat.getGrade() <= SignGrade)
 		isSigned = true;
@@ -46,38 +46,58 @@ void Form::beSigned(const Bureaucrat &bureaucrat)
 		throw GradeTooLowException();
 }
 
-std::string Form::getName() const
+std::string AForm::getName() const
 {
 	return (name);
 }
 
-bool Form::getIsSigned() const
+bool AForm::getIsSigned() const
 {
 	return (isSigned);
 }
 
-int Form::getSignGrade() const
+int AForm::getSignGrade() const
 {
 	return (SignGrade);
 }
 
-int Form::getExecGrade() const
+int AForm::getExecGrade() const
 {
 	return (ExecGrade);
 }
 
-const char *Form::GradeTooLowException::what() const throw()
+void AForm::setIsSigned(bool _isSigned)
+{
+	isSigned = _isSigned;
+}
+
+void AForm::execute(const Bureaucrat &executor) const
+{
+	if (isSigned == false)
+		throw IsNotSignedException();
+	if (ExecGrade < executor.getGrade())
+		throw GradeTooLowException();
+	performAction();
+}
+
+const char *AForm::GradeTooLowException::what() const throw()
 {
 	return ("Grade too low");
 }
 
-const char *Form::GradeTooHighException::what() const throw()
+const char *AForm::GradeTooHighException::what() const throw()
 {
 	return ("Grade too high");
 }
 
-std::ostream &operator<<(std::ostream &os, Form const &form)
+const char *AForm::IsNotSignedException::what() const throw()
 {
-	os << "Name " << form.getName() << " isSigned: " << form.getIsSigned() << " SignGrade: " << form.getSignGrade() << " ExecGrade: " << form.getExecGrade() << std::endl;
+	return ("Form was not executed because it was not signed.");
+}
+
+
+std::ostream &operator<<(std::ostream &os, AForm const &AForm)
+{
+	os << "Name " << AForm.getName() << " isSigned: " << AForm.getIsSigned() << " SignGrade: " << AForm.getSignGrade() << " ExecGrade: " << AForm.getExecGrade() << std::endl;
 	return (os);
 }

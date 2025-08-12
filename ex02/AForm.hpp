@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Form.hpp                                           :+:      :+:    :+:   */
+/*   AForm.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 13:31:53 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/11 15:28:29 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/12 18:45:16 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,25 +19,28 @@
 #include "Bureaucrat.hpp"
 
 class Bureaucrat;
-class Form {
+class AForm {
 private:
 	const std::string name;
 	bool isSigned;
 	const int SignGrade;
 	const int ExecGrade;
+	virtual void performAction() const = 0;
 
 public:
-	Form();
-	Form(const std::string name, const int SignGrade, const int ExecGrade);
-	Form(const Form &other);
-	Form &operator=(const Form &other);
-	~Form();
+	AForm();
+	AForm(const std::string name, const int SignGrade, const int ExecGrade);
+	AForm(const AForm &other);
+	AForm &operator=(const AForm &other);
+	~AForm();
 
 	void beSigned(const Bureaucrat &bureaucrat);
 	std::string getName() const;
 	bool getIsSigned() const;
 	int getSignGrade() const;
 	int getExecGrade() const;
+	void setIsSigned(bool _isSigned);
+	void execute(const Bureaucrat &executor) const;
 
 	class GradeTooHighException : public std::exception
 	{
@@ -50,8 +53,14 @@ public:
 		public:
 			virtual const char *what() const throw();
 	};
+
+	class IsNotSignedException : public std::exception
+	{
+		public:
+			virtual const char *what() const throw();
+	};
 };
 
-std::ostream &operator<<(std::ostream &os, Form const &form);
+std::ostream &operator<<(std::ostream &os, AForm const &AForm);
 
 #endif

@@ -6,16 +6,19 @@
 #    By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/05 14:23:18 by jbrandt           #+#    #+#              #
-#    Updated: 2025/08/12 14:43:55 by jbrandt          ###   ########.fr        #
+#    Updated: 2025/08/12 15:30:23 by jbrandt          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRC = main.cpp \
 Bureaucrat.cpp \
 AForm.cpp \
+ShrubberyCreationForm.cpp \
+RobotomyRequestForm.cpp \
+PresidentialPardonForm.cpp
 OBJDIR = obj
 OBJ = $(addprefix $(OBJDIR)/, $(SRC:.cpp=.o))
-NAME = ex01
+NAME = ex02
 
 COMPILER = c++
 FLAGS = -Wall -Wextra -Werror -std=c++17
