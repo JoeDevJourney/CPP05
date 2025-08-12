@@ -6,11 +6,12 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 13:44:58 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/11 16:04:19 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/12 14:45:32 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int	main()
 {
@@ -66,12 +67,16 @@ int	main()
 	Form id_form("ID FORM", 100, 90);
 	Bureaucrat MrSlow;
 	Bureaucrat MrId("MrID", 100);
+	Bureaucrat MrFake("Fake", 101);
 	std::cout << id_form;
 
 	MrSlow.signForm(id_form);
 	std::cout << id_form;
 
 	MrId.signForm(id_form);
+	std::cout << id_form;
+
+	MrFake.signForm(id_form);
 	std::cout << id_form;
 
 	return (0);

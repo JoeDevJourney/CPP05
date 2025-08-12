@@ -6,7 +6,7 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 13:31:39 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/11 15:33:21 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/12 14:32:30 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,6 @@ const char *Form::GradeTooHighException::what() const throw()
 
 std::ostream &operator<<(std::ostream &os, Form const &form)
 {
-	os << "Name " << form.getName() << " isSigned: " << form.getIsSigned() << " SignGrade: " << form.getSignGrade() << "ExecGrade: " << form.getExecGrade() << std::endl;
+	os << "Name " << form.getName() << " isSigned: " << form.getIsSigned() << " SignGrade: " << form.getSignGrade() << " ExecGrade: " << form.getExecGrade() << std::endl;
 	return (os);
 }
