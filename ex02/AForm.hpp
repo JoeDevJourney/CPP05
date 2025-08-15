@@ -6,12 +6,12 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 13:31:53 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/12 18:45:16 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/15 17:39:58 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FORM_HPP
-#define FORM_HPP
+#ifndef AFORM_HPP
+#define AFORM_HPP
 
 #include <ostream>
 #include <string>
