@@ -6,11 +6,12 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:36 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/11 15:45:41 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/15 15:35:47 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat() : name("random"), _grade(150)
 {
@@ -70,7 +71,7 @@ void Bureaucrat::decrementGrade()
 		_grade++;
 }
 
-void Bureaucrat::signForm(Form &form)
+void Bureaucrat::signForm(AForm &form)
 {
 	try
 	{
@@ -82,6 +83,19 @@ void Bureaucrat::signForm(Form &form)
 		return;
 	}
 	std::cout << name << " signed " << form.getName() << std::endl;
+}
+
+void Bureaucrat::executeForm(const AForm &form) const
+{
+	try
+	{
+		form.execute(*this);
+		std::cout << name << " executed " << form.getName() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 }
 
 std::ostream &operator<<(std::ostream & os, Bureaucrat const &other)

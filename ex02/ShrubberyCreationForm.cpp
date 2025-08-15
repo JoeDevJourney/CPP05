@@ -6,18 +6,18 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 14:48:24 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/12 19:44:43 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/15 15:40:10 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubbyCreationForm", 145, 137), target("default target")
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("default target")
 {
 	
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const std::string target) : AForm("ShrubbyCreationForm", 145, 137), target(target)
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string target) : AForm("ShrubberyCreationForm", 145, 137), target(target)
 {
 	
 }
@@ -41,7 +41,7 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
 
 void ShrubberyCreationForm::performAction() const
 {
-	std::ofstream outFile((target + std::string("shrubbery")).c_str());
+	std::ofstream outFile((target + std::string("_shrubbery")).c_str());
 	
 	if (outFile)
 	{

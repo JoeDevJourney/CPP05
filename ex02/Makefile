@@ -6,7 +6,7 @@
 #    By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/05 14:23:18 by jbrandt           #+#    #+#              #
-#    Updated: 2025/08/12 15:30:23 by jbrandt          ###   ########.fr        #
+#    Updated: 2025/08/15 16:20:49 by jbrandt          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,6 +37,7 @@ $(OBJDIR):
 clean:
 	rm -f $(OBJDIR)/*.o
 	rm -rf $(OBJDIR)
+	rm -f *_shrubbery
 
 fclean: clean
 	rm -f $(NAME)

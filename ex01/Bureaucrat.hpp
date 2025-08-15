@@ -6,7 +6,7 @@
 /*   By: jbrandt <jbrandt@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 16:59:47 by jbrandt           #+#    #+#             */
-/*   Updated: 2025/08/11 15:41:51 by jbrandt          ###   ########.fr       */
+/*   Updated: 2025/08/15 14:46:03 by jbrandt          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ public:
 	void incrementGrade();
 	void decrementGrade();
 	void signForm(Form &form);
-
 	class GradeTooHighException : public std::exception
 	{
 		public:
